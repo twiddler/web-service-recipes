@@ -1,40 +1,64 @@
 {
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.05";
+    flake2installer = {
+      url = "github:twiddler/flake2installer";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { nixpkgs, ... }:
+    {
+      self,
+      nixpkgs,
+      flake2installer,
+      ...
+    }:
     let
       system = "x86_64-linux";
       stateVersion = "26.05";
-      example = "http";
     in
     {
+      nixosModules = nixpkgs.lib.pipe ./modules [
+        builtins.readDir
+        (nixpkgs.lib.filterAttrs (_: type: type == "directory"))
+        (builtins.mapAttrs (name: _: ./modules/${name}))
+      ];
+
       nixosConfigurations =
         let
-          exampleModule = name: ./examples/${example}/configuration.nix;
+          targetsDir = ./targets;
+          configurationPath = name: targetsDir + "/${name}/configuration.nix";
+
+          targets = builtins.attrNames (
+            nixpkgs.lib.filterAttrs (
+              name: type: type == "directory" && builtins.pathExists (configurationPath name)
+            ) (builtins.readDir targetsDir)
+          );
+
+          commonModules = builtins.attrValues self.nixosModules ++ [
+            { system.stateVersion = stateVersion; }
+          ];
+
+          mkConfiguration =
+            name:
+            nixpkgs.lib.nixosSystem {
+              inherit system;
+              modules = commonModules ++ [ (configurationPath name) ];
+            };
         in
-        {
-          "${example}/local-vm" = nixpkgs.lib.nixosSystem {
-            inherit system;
+        nixpkgs.lib.genAttrs targets mkConfiguration;
 
-            modules = [
-              (exampleModule example)
-              { system.stateVersion = stateVersion; }
-            ];
-          };
+      packages.${system}.iso = flake2installer.lib.mkInstallerIso {
+        inherit system;
+        dist = ./.;
+      };
 
-          "${example}/iso-installer" = nixpkgs.lib.nixosSystem {
-            inherit system;
-
-            modules = [
-              (import ./targets/iso-installer/installer.nix {
-                inherit stateVersion;
-                exampleModule = exampleModule example;
-              })
-            ];
-          };
-        };
+      devShells.${system}.default = nixpkgs.legacyPackages.${system}.mkShell {
+        packages = [
+          flake2installer.packages.${system}.burn
+          flake2installer.packages.${system}.try-in-vm
+        ];
+      };
     };
 }

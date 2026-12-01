@@ -14,16 +14,4 @@
   networking.firewall.allowedTCPPorts = [
     80 # HTTP (not HTTPS)
   ];
-
-  users.mutableUsers = false;
-
-  users.users.alice = {
-    isNormalUser = true;
-    description = "alice";
-    extraGroups = [
-      "wheel"
-    ];
-    password = "password";
-  };
-
 }

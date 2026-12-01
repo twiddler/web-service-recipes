@@ -1,4 +1,4 @@
-This is a minimal working example of how to deploy an HTTP service on a single machine.
+This is a minimal working example of an HTTP service on a single machine.
 
 # Scope
 
@@ -12,10 +12,6 @@ We deliberately do not
 - sandbox anything,
 - harden anything, or
 - do anything else that is not _strictly_ needed.
-
-# Deploying
-
-See `./scripts` for ways of how to deploy this.
 
 # Credits
 

@@ -1,11 +1,12 @@
 You can try this out on a virtual machine. You can run it with QEMU like so:
 
 ```console
-$ ./build.sh
-$ ./run.sh
+$ ./build.sh && ./run.sh
 ```
 
-QEMU maps port 8080 on the host to port 80 on the virtual machine (see `run.sh`).
+# HTTP
+
+QEMU maps port 8080 on the host to port 80 (HTTP) on the virtual machine (see `./configuration.nix`).
 
 In another terminal on the host, send an HTTP request to the virtual machine:
 
@@ -13,7 +14,19 @@ In another terminal on the host, send an HTTP request to the virtual machine:
 $ curl localhost:8080
 ```
 
-If you want to shutdown the machine, you cannot login and run `sudo shutdown now`, `systemctl poweroff` or whatever because the machine has no users. You can shut it down via QEMU:
+# SSH
+
+QEMU maps port 2222 on the host to port 22 (SSH) on the virtual machine (see `./configuration.nix`).
+
+In another terminal on the host, connect via SSH:
+
+```console
+$ ./connect.sh
+```
+
+# Shutdown
+
+You can shut down the machine via QEMU:
 
 - <kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>x</kbd> to quit immediately, or
 - <kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>c</kbd> by `system_powerdown` to shutdown gracefully.

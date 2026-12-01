@@ -1,12 +1,32 @@
 {
   "nodes": {
+    "flake2installer": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796159274,
+        "narHash": "sha256-+ZEBTDQsTC5DG5oEuEZ08omEzz9TL9vRZQW6XkOJmxw=",
+        "owner": "twiddler",
+        "repo": "flake2installer",
+        "rev": "607cc43a92e9834f8d3fdedf93ce670224eadcf5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "twiddler",
+        "repo": "flake2installer",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795370043,
-        "narHash": "sha256-RThZ6/XvhVczW74iClJaGo9+fXjvfm5mvvzTy6hrcYU=",
-        "rev": "0dc498bfe49baeb18b0f9891e800b53bb2603193",
+        "lastModified": 1795963614,
+        "narHash": "sha256-IZIoFLlkJAW0aMWocIJ99SocfGk1WFrUiDZCH1UdUe0=",
+        "rev": "9aa1957a97793db1ac0df0b9f6a9d1da286a24f9",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15079.0dc498bfe49b/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15439.9aa1957a9779/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
@@ -16,6 +36,7 @@
     },
     "root": {
       "inputs": {
+        "flake2installer": "flake2installer",
         "nixpkgs": "nixpkgs"
       }
     }
