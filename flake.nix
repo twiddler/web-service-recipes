@@ -21,7 +21,9 @@
     {
       nixosModules = nixpkgs.lib.pipe ./modules [
         builtins.readDir
-        (nixpkgs.lib.filterAttrs (_: type: type == "directory"))
+        (nixpkgs.lib.filterAttrs (
+          name: type: type == "directory" && builtins.pathExists ./modules/${name}/default.nix
+        ))
         (builtins.mapAttrs (name: _: ./modules/${name}))
       ];
 

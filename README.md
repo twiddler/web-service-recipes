@@ -17,7 +17,7 @@ Coming soon:
 There are several ways of deploying the examples on machines:
 
 - `local-vm`: Runs a configuration in a virtual machine on this host. Good for experimenting; saves you from buying or renting a machine.
-- `iso-installer`: Creates an installation medium that installs NixOS and the custom configuration. Saves you from having to install some default configuration first.
+- `bare-metal`: Installs NixOS and the custom configuration on a physical machine via an ISO installation medium. Saves you from having to install some default configuration first.
 - `hosted`: Notes on NixOS-friendly hosting providers.
 
 Coming soon:
