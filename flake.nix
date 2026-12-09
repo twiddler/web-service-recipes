@@ -29,27 +29,34 @@
 
       nixosConfigurations =
         let
-          targetsDir = ./targets;
-          configurationPath = name: targetsDir + "/${name}/configuration.nix";
+          readDirsWith =
+            dir: file:
+            builtins.attrNames (
+              nixpkgs.lib.filterAttrs (
+                name: type: type == "directory" && builtins.pathExists (dir + "/${name}/${file}")
+              ) (builtins.readDir dir)
+            );
 
-          targets = builtins.attrNames (
-            nixpkgs.lib.filterAttrs (
-              name: type: type == "directory" && builtins.pathExists (configurationPath name)
-            ) (builtins.readDir targetsDir)
-          );
-
-          commonModules = builtins.attrValues self.nixosModules ++ [
-            { system.stateVersion = stateVersion; }
-          ];
-
-          mkConfiguration =
-            name:
-            nixpkgs.lib.nixosSystem {
-              inherit system;
-              modules = commonModules ++ [ (configurationPath name) ];
-            };
+          combinations = nixpkgs.lib.cartesianProduct {
+            example = readDirsWith ./examples "default.nix";
+            target = readDirsWith ./targets "configuration.nix";
+          };
         in
-        nixpkgs.lib.genAttrs targets mkConfiguration;
+        builtins.listToAttrs (
+          map (
+            { example, target }:
+            nixpkgs.lib.nameValuePair "${example}/${target}" (
+              nixpkgs.lib.nixosSystem {
+                inherit system;
+                modules = [
+                  { system.stateVersion = stateVersion; }
+                  ./examples/${example}
+                  ./targets/${target}/configuration.nix
+                ];
+              }
+            )
+          ) combinations
+        );
 
       packages.${system}.iso = flake2installer.lib.mkInstallerIso {
         inherit system;

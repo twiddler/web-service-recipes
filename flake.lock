@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796394710,
-        "narHash": "sha256-HFjeBNkHWOvs4wBXwlmC179j3aDxwzAVIcC08DeI+Uw=",
+        "lastModified": 1796776505,
+        "narHash": "sha256-D5c6qBYVcF52MpMPG0ZcPoQWRZEoI7fD+KBFiorfch8=",
         "owner": "twiddler",
         "repo": "flake2installer",
-        "rev": "6fab344c48d3c95b91aa3bbb44baedba7fcb72e1",
+        "rev": "626c1497d4ad503be697a814de36bac44a6bf264",
         "type": "github"
       },
       "original": {

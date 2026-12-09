@@ -6,11 +6,20 @@ There are features I need my machines to have. I separated them into `./modules`
 
 - `http`: Configures an HTTP service. (Note that HTTP is not encrypted. Use HTTPS instead for anything that requires encryption.)
 - `ssh`: Allows you to check on a running machine. Useful for investigating issues with services or looking at logs.
+- `https-self-signed`: Configures an HTTPS service with a self-signed certificate.
 
 Coming soon:
 
-- `https`: Configures an HTTPS service, including renewing certificates with [Let's Encrypt](https://letsencrypt.org/).
 - `vpn`: Sets up a virtual private network. Useful for private things you want to access from anywhere.
+
+# Examples
+
+`./examples` combines selected modules into runnable example configurations:
+
+| Example             | `http` | `https-self-signed` | `ssh` |
+| ------------------- | :----: | :-----------------: | :---: |
+| `http`              |   ✓    |                     |   ✓   |
+| `https-self-signed` |        |          ✓          |   ✓   |
 
 # Targets
 
@@ -25,3 +34,11 @@ Coming soon:
 - `tf`: For managing rented machines declaratively.
 
 See `./targets` and the respective `./targets/*/README.md` for details.
+
+# Disclaimer
+
+Examples in this repository deliberately do not
+
+- sandbox anything,
+- harden anything, or
+- do anything else that is not _strictly_ needed.

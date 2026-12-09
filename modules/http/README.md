@@ -7,12 +7,6 @@ This includes
 - answering HTTP requests with `200` and "Hello world!", and
 - opening the port for accepting HTTP requests.
 
-We deliberately do not
-
-- sandbox anything,
-- harden anything, or
-- do anything else that is not _strictly_ needed.
-
 # Credits
 
 - https://wiki.nixos.org/wiki/Nginx

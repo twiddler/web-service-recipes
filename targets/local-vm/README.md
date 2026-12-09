@@ -1,8 +1,10 @@
-You can try this out on a virtual machine. You can run it with QEMU like so:
+You can try an example (see `../../examples`) out on a virtual machine. You can run it with QEMU like so:
 
 ```console
-$ ./build.sh && ./run.sh
+$ ./build.sh <example> && ./run.sh
 ```
+
+For instance, `./build.sh http && ./run.sh` or `./build.sh https-self-signed && ./run.sh`.
 
 # HTTP
 
@@ -12,6 +14,16 @@ In another terminal on the host, send an HTTP request to the virtual machine:
 
 ```console
 $ curl localhost:8080
+```
+
+# HTTPS
+
+QEMU maps port 8443 on the host to port 443 (HTTPS) on the virtual machine (see `./configuration.nix`).
+
+In another terminal on the host, send an HTTPS request to the virtual machine (`-k` accepts the self-signed certificate):
+
+```console
+$ curl -k https://localhost:8443
 ```
 
 # SSH
