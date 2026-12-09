@@ -7,6 +7,8 @@ There are features I need my machines to have. I separated them into `./modules`
 - `http`: Configures an HTTP service. (Note that HTTP is not encrypted. Use HTTPS instead for anything that requires encryption.)
 - `ssh`: Allows you to check on a running machine. Useful for investigating issues with services or looking at logs.
 - `https-self-signed`: Configures an HTTPS service with a self-signed certificate.
+- `https-acme-dns01`: Configures an HTTPS service with a certificate managed by ACME via a DNS-01 challenge.
+- `https-acme-http01`: Configures an HTTPS service with a certificate managed by ACME via a HTTP-01 challenge.
 
 Coming soon:
 
@@ -16,10 +18,12 @@ Coming soon:
 
 `./examples` combines selected modules into runnable example configurations:
 
-| Example             | `http` | `https-self-signed` | `ssh` |
-| ------------------- | :----: | :-----------------: | :---: |
-| `http`              |   ✓    |                     |   ✓   |
-| `https-self-signed` |        |          ✓          |   ✓   |
+| Example             | `http` | `https-self-signed` | `https-acme-dns01` | `https-acme-http01` | `ssh` |
+| ------------------- | :----: | :-----------------: | :----------------: | :-----------------: | :---: |
+| `http`              |   ✓    |                     |                    |                     |   ✓   |
+| `https-self-signed` |        |          ✓          |                    |                     |   ✓   |
+| `https-acme-dns01`  |        |                     |         ✓          |                     |   ✓   |
+| `https-acme-http01` |        |                     |                    |          ✓          |   ✓   |
 
 # Targets
 
@@ -39,6 +43,6 @@ See `./targets` and the respective `./targets/*/README.md` for details.
 
 Examples in this repository deliberately do not
 
-- sandbox anything,
-- harden anything, or
+- sandbox or harden anything,
+- manage secrets properly (e.g. keeping them out of the world-readable `/nix/store`), or
 - do anything else that is not _strictly_ needed.

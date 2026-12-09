@@ -23,6 +23,7 @@ in
       forceSSL = true;
       sslCertificate = "${cert}/cert.pem";
       sslCertificateKey = "${cert}/key.pem";
+
       locations."/" = {
         return = "200 'Hello world!'";
         extraConfig = ''
@@ -33,7 +34,7 @@ in
   };
 
   networking.firewall.allowedTCPPorts = [
-    80 # HTTP (redirects to HTTPS)
+    80 # HTTP (for redirecting to HTTPS)
     443 # HTTPS
   ];
 }
