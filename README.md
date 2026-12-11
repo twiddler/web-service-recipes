@@ -8,7 +8,7 @@ There are features I need my machines to have. I separated them into `./modules`
 - `ssh`: Allows you to check on a running machine. Useful for investigating issues with services or looking at logs.
 - `https-self-signed`: Configures an HTTPS service with a self-signed certificate.
 - `https-acme-dns01`: Configures an HTTPS service with a certificate managed by ACME via a DNS-01 challenge.
-- `https-acme-http01`: Configures an HTTPS service with a certificate managed by ACME via a HTTP-01 challenge.
+- `https-acme-http01`: Configures an HTTPS service with a certificate managed by ACME via an HTTP-01 challenge.
 
 Coming soon:
 
