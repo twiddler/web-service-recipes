@@ -33,7 +33,7 @@ QEMU maps port 2222 on the host to port 22 (SSH) on the virtual machine (see `./
 In another terminal on the host, connect via SSH:
 
 ```console
-$ ./connect.sh
+$ ./probe/connect-via-ssh.sh
 ```
 
 # Shutdown
@@ -41,7 +41,7 @@ $ ./connect.sh
 You can shut down the machine via QEMU:
 
 - <kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>x</kbd> to quit immediately, or
-- <kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>c</kbd> by `system_powerdown` to shutdown gracefully.
+- <kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>c</kbd> followed by `system_powerdown` to shutdown gracefully.
 
 # Credits
 
