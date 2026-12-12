@@ -1,6 +1,7 @@
 { pkgs, ... }:
 let
   domain = "foobarbaz.duckdns.org";
+  group = "cert-example";
 in
 {
   services.nginx = {
@@ -24,10 +25,19 @@ in
     443 # HTTPS
   ];
 
+  # Use a dedicated group for this certificate so that:
+  # - nginx can read this certificate, but not other certificates in the "acme" group,
+  # - other users in the "nginx" group cannot read this certificate's private key, and
+  # - the ACME renewal service does not run with the "nginx" group.
+  users.groups.${group} = { };
+  users.users.nginx.extraGroups = [ group ];
+
   security.acme = {
     acceptTerms = true;
 
     certs.${domain} = {
+      inherit group;
+
       email = "xci75863@zefvo.com";
 
       dnsProvider = "duckdns";
