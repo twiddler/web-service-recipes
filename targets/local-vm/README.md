@@ -13,17 +13,25 @@ QEMU maps port 8080 on the host to port 80 (HTTP) on the virtual machine (see `.
 In another terminal on the host, send an HTTP request to the virtual machine:
 
 ```console
-$ curl localhost:8080
+$ ./probe/get-via-http.sh
 ```
 
 # HTTPS
 
 QEMU maps port 8443 on the host to port 443 (HTTPS) on the virtual machine (see `./configuration.nix`).
 
-In another terminal on the host, send an HTTPS request to the virtual machine (`-k` accepts the self-signed certificate):
+In another terminal on the host, send an HTTPS request to the virtual machine:
 
 ```console
-$ curl -k https://localhost:8443
+$ ./probe/get-via-https.sh                            # for localhost / self-signed
+$ ./probe/get-via-https-domain.sh --staging <domain>  # for ACME examples (staging CA)
+$ ./probe/get-via-https-domain.sh <domain>            # for ACME examples (production CA)
+```
+
+To inspect the TLS certificate served by the virtual machine:
+
+```console
+$ ./probe/inspect-certificate.sh <domain>
 ```
 
 # SSH
